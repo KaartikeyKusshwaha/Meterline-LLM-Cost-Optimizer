@@ -1,0 +1,61 @@
+# Trimline
+
+Trimline is a free LLM cost optimizer for engineering leads and founders who need to understand and reduce API spend. It compares eligible models and provider pricing levers, generates a cost report, and gives teams a private contact form and a public share link.
+
+**Deployment URL:** Pending approved deployment.
+**Demo video:** [Local walkthrough](docs/demo.mp4). Public video URL pending approval.
+
+## Screenshots
+
+![Landing](docs/screenshots/01-landing.png)
+
+![Workload editor](docs/screenshots/02-workloads.png)
+
+![Results](docs/screenshots/03-results.png)
+
+![Mobile results](docs/screenshots/04-mobile-results.png)
+
+## Quick start
+
+Requires Node.js 22.13+ and npm.
+
+```sh
+npm ci
+npm start
+```
+
+Open http://localhost:3000. For configuration copy .env.example to .env, fill in the values, and use:
+
+```sh
+node --env-file=.env --experimental-strip-types src/server.ts
+```
+
+Manual mode works immediately with SQLite. Production requires Supabase, including running supabase/schema.sql from the project SQL editor. Use a dedicated **free-tier** Google AI Studio API key for GEMINI_API_KEY. Optional Resend transactional email requires RESEND_API_KEY and a verified EMAIL_FROM. PUBLIC_ORIGIN must be the actual public HTTPS URL; PORT is supplied by the host. TRUST_PROXY=1 only behind a verified single-hop reverse proxy that replaces forwarded headers. Production without Supabase fails closed. Keep secrets in host environment variables.
+
+## Deploy
+
+After approval, import this repository into a Node-compatible host such as Render, select Node 22, use npm ci for build and npm start for start, and configure NODE_ENV=production plus the environment variables above. Configure the database and verify email and intake. After deployment, run Lighthouse mobile on the production URL and add results and live URL here.
+
+## Check
+
+```sh
+npm run lint
+npm run type-check
+npm test
+```
+
+## Decisions
+
+1. Native HTML/CSS and JS for the client, TypeScript for backend and engine. The small app needs no heavy client runtime, reducing bandwidth and complexity.
+2. Deterministic cost arithmetic keeps the output reproducible. AI only structures input.
+3. Record price and quality sources directly in the model catalog so a report can link to the price.
+4. Model replacement and routing are competing scenarios. Apply eligible cache and batch savings after traffic allocation.
+5. Generate an anonymous report before requesting contact information. Store report snapshots separately from leads, so someone sharing a URL can never expose email through the public report data.
+
+## Status
+
+Local manual flow, storage, report sharing, generated PNG, and graceful intake fallback tested successfully. Remote Supabase, live Gemini extraction, Resend delivery, deployed Lighthouse scores (local mobile: Performance 99, Accessibility 100, Best Practices 100), public repository, six-day history, and real conversations remain pending. DeepSeek currently offers two direct inference model IDs; both are included.
+
+Meterline is fictional and the 20% capacity discount is an assignment assumption.
+
+
