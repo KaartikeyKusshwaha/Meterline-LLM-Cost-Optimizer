@@ -8,8 +8,8 @@ const qualities={frontier:'Must stay frontier',balanced:'Good enough is fine',ch
 const labels={downgrade:'Model switch',routing:'Routing',caching:'Prompt caching',batch:'Batch pricing'};
 const defaults=()=>({modelId:'gpt-6.3-astra',requests:100000,inputTokens:2000,outputTokens:400,task:'chat',quality:'balanced',repeatedPrefix:30,batchable:0});
 let catalog=[],lines=[defaults()],inferred=[],description='';
-try{const saved=JSON.parse(localStorage.getItem('trimline-draft')||'null');if(saved?.lines?.length){lines=saved.lines.slice(0,8);inferred=saved.inferred||[];description=saved.description||'';}}catch{}
-const persist=()=>{try{localStorage.setItem('trimline-draft',JSON.stringify({lines,inferred,description}));}catch{}};
+try{const saved=JSON.parse(localStorage.getItem('trimline-draft')||'null');if(saved?.lines?.length){lines=saved.lines.slice(0,8);inferred=saved.inferred||[];description=saved.description||'';}}catch{/* Browser storage may be unavailable. Keep the draft in memory. */}
+const persist=()=>{try{localStorage.setItem('trimline-draft',JSON.stringify({lines,inferred,description}));}catch{/* Browser storage may be unavailable. Keep the draft in memory. */}};
 const opts=(obj,selected)=>Object.entries(obj).map(([v,t])=>'<option value="'+esc(v)+'" '+(v===selected?'selected':'')+'>'+esc(t)+'</option>').join('');
 async function request(url,body){const r=await fetch(url,body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const json=await r.json();if(!r.ok)throw Error(json.error||'Request failed');return json;}
 function renderLines(){
@@ -44,5 +44,6 @@ function showReport(id,r){
 }
 async function init(){try{catalog=await request('/api/models');renderLines();const match=location.pathname.match(/^\/r\/([0-9a-f-]+)$/);if(match)showReport(match[1],await request('/api/reports/'+match[1]));}catch(e){$('form-error').textContent=e.message;}}
 window.addEventListener('popstate',()=>location.reload());init();
+
 
 
