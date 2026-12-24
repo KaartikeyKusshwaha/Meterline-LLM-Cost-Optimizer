@@ -1,0 +1,69 @@
+import {test,before,after} from 'node:test';
+import assert from 'node:assert/strict';
+import type {Server} from 'node:http';
+import type {AddressInfo} from 'node:net';
+import {createApp} from '../src/app.ts';
+import {Store} from '../src/store.ts';
+import {calculateLine} from '../src/engine.ts';
+import {models} from '../src/catalog.ts';
+import {RESERVATION_CENTS,DAILY_CAP_CENTS,MAX_OUTPUT_TOKENS,SYSTEM_PROMPT,MAX_DESCRIPTION} from '../src/intake.ts';
+import {intakeJsonSchema,type Workload} from '../src/schema.ts';
+
+const line:Workload={modelId:'gpt-6.3-astra',requests:100000,inputTokens:2000,outputTokens:400,task:'chat',quality:'balanced',repeatedPrefix:30,batchable:20};
+let server:Server,base='';
+before(async()=>{
+ delete process.env.GEMINI_API_KEY;delete process.env.RESEND_API_KEY;process.env.SQLITE_PATH=':memory:';
+ server=createApp(new Store()).listen(0);
+ await new Promise(done=>server.once('listening',done));
+ base='http://127.0.0.1:'+(server.address() as AddressInfo).port;
+});
+after(()=>{server.close();});
+const post=(path:string,body:unknown)=>fetch(base+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+const create=async()=>(await (await post('/api/reports',{lines:[line]})).json()) as {id:string};
+
+test('public report never contains lead email or company',async()=>{
+ const {id}=await create();
+ const saved=await post('/api/leads',{reportId:id,email:'private@example.invalid',company:'Secret Co',interest:'report'});
+ assert.equal(saved.status,200);
+ const publicBody=await (await fetch(base+'/api/reports/'+id)).text()+await (await fetch(base+'/r/'+id)).text();
+ assert.ok(!publicBody.includes('private@example.invalid')&&!publicBody.includes('Secret Co'));
+});
+test('shared report has social tags and a PNG preview',async()=>{
+ const {id}=await create();
+ assert.match(await (await fetch(base+'/r/'+id)).text(),/og:image[\s\S]*twitter:card/);
+ const image=Buffer.from(await (await fetch(base+'/r/'+id+'/og.png')).arrayBuffer());
+ assert.equal(image.subarray(1,4).toString(),'PNG');
+});
+test('intake without a key falls back to the manual form',async()=>{
+ const res=await post('/api/intake',{description:'40k support chats a month'});
+ assert.equal(res.status,503);assert.match(((await res.json()) as {error:string}).error,/manually/);
+});
+test('over-long descriptions are rejected',async()=>assert.equal((await post('/api/intake',{description:'x'.repeat(MAX_DESCRIPTION+1)})).status,400));
+test('invalid workloads and emails are rejected',async()=>{
+ assert.equal((await post('/api/reports',{lines:[{...line,requests:-1}]})).status,400);
+ const {id}=await create();
+ assert.equal((await post('/api/leads',{reportId:id,email:'not-an-email',interest:'report'})).status,400);
+});
+test('lead form is rate limited per IP',async()=>{
+ let status=0;for(let i=0;i<8;i++)status=(await post('/api/leads',{})).status;
+ assert.equal(status,429);
+});
+test('cross-origin posts are refused',async()=>{
+ const res=await fetch(base+'/api/reports',{method:'POST',headers:{'Content-Type':'application/json',Origin:'https://evil.example'},body:'{}'});
+ assert.equal(res.status,403);
+});
+test('reservation covers the worst-case intake price and keeps the daily cap at $5',()=>{
+ // A byte per token is a deliberately pessimistic bound for the prompt, schema and description.
+ const inputTokens=Buffer.byteLength(SYSTEM_PROMPT+JSON.stringify(intakeJsonSchema))+MAX_DESCRIPTION*4;
+ const dollars=(inputTokens*.25+MAX_OUTPUT_TOKENS*1.5)/1e6;
+ assert.ok(dollars<=RESERVATION_CENTS/100,String(dollars));
+ assert.equal(DAILY_CAP_CENTS,500);
+});
+test('catalog covers six providers with at least three models each except DeepSeek',()=>{
+ const count=new Map<string,number>();for(const m of models)count.set(m.provider,(count.get(m.provider)??0)+1);
+ assert.ok(count.size>=6);
+ for(const [provider,n] of count)assert.ok(n>=(provider==='DeepSeek'?2:3),provider);
+});
+test('a switch never raises the list price',()=>{
+ for(const model of models){const r=calculateLine({...line,modelId:model.id,inputTokens:1000,quality:'cheapest',batchable:100});assert.ok(r.savings.downgrade>=0&&r.optimized<=r.currentCost+1e-9,model.id);}
+});
