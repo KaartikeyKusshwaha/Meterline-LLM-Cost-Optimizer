@@ -1,12 +1,12 @@
 # Landing copy
 
-**Hero:** Less spend. More intelligence.
+**Hero:** Your LLM bill, line by line.
 
-**Subheadline:** Find the smartest cuts to your LLM bill. Compare models, reclaim wasted tokens, and see your potential savings in minutes.
+**Subheadline:** Enter what you run. See what it costs, which cheaper models fit, and what caching and batch pricing save.
 
 **Primary CTA:** Calculate my savings
 
-**Social proof (mocked):** Illustrative cost breakdown — $4,820 monthly baseline, $1,146 optimised, 76% potential reduction. This example is labelled as illustrative and makes no customer claim.
+**Social proof (mocked):** "We found the expensive line in two minutes." (Mocked quote, not from a real customer. Not shown on the site.)
 
 ## FAQ
 
