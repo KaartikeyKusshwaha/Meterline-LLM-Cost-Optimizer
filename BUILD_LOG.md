@@ -14,13 +14,13 @@
 ## Day 5 — 2026-12-25
 **Hours worked:** To be filled in by applicant (implementation was AI-assisted).
 
-**Shipped today:** Rechecked prices and context windows, added Claude Opus 5.6 and Sonnet 5.6, raised the intake cap from 5 to 500 calls a day within $5, redesigned the interface, added server and storage tests (30 total), published the repository and deployed to Render with Postgres.
+**Shipped today:** Rechecked prices and context windows, added Claude Opus 5.6 and Sonnet 5.6, raised the intake cap from 5 to 500 calls a day within $5, redesigned the interface, added server and storage tests (32 total), published the repository, deployed to Render with Postgres and turned on live Gemini intake.
 
-**Learned:** The earlier spend reservation was about 200 times the real cost of a call. Serverless hosts have no system fonts, so the share image now draws text from a bundled font.
+**Learned:** The earlier spend reservation was about 200 times the real cost of a call. Serverless hosts have no system fonts, so the share image now draws text from a bundled font. Live testing showed that the per-visitor limit did not work behind Render's proxies.
 
-**Stuck on:** Live Gemini and Resend keys, and user interviews.
+**Stuck on:** Resend key and user interviews.
 
-**Tomorrow:** Test live intake and email, and hold interviews.
+**Tomorrow:** Test live email and hold interviews.
 
 Entries for Days 2–4 (22–24 December) and Day 6 are still to be written by the applicant; a day without work is recorded as 0 hours with a reason. Record the brief's actual release date and each real day's work in the required format, including zero-hour days when applicable.
 
