@@ -3,7 +3,7 @@
 Trimline is a free LLM cost optimizer for engineering leads and founders who need to understand and reduce API spend. It compares eligible models and provider pricing levers, generates a cost report, and gives teams a private contact form and a public share link.
 
 **Deployment URL:** Pending approved deployment.
-**Demo video:** [Local walkthrough](docs/demo.mp4). Public video URL pending approval.
+**Demo video:** Pending. `docs/demo.mp4` shows an earlier design and needs re-recording.
 
 ## Screenshots
 
@@ -34,7 +34,7 @@ Manual mode works immediately with SQLite. Production requires Supabase, includi
 
 ## Deploy
 
-After approval, import this repository into a Node-compatible host such as Render, select Node 22, use npm ci for build and npm start for start, and configure NODE_ENV=production plus the environment variables above. Configure the database and verify email and intake. After deployment, run Lighthouse mobile on the production URL and add results and live URL here.
+Import this repository into a Node-compatible host. `render.yaml` configures Render, select Node 22, use npm ci for build and npm start for start, and configure NODE_ENV=production plus the environment variables above. Configure the database and verify email and intake. After deployment, run Lighthouse mobile on the production URL and add results and live URL here.
 
 ## Check
 
@@ -54,7 +54,7 @@ npm test
 
 ## Status
 
-Local manual flow, storage, report sharing, generated PNG, and graceful intake fallback tested successfully. Remote Supabase, live Gemini extraction, Resend delivery, deployed Lighthouse scores (local mobile: Performance 99, Accessibility 100, Best Practices 100), public repository, six-day history, and real conversations remain pending. DeepSeek currently offers two direct inference model IDs; both are included.
+Local manual flow, storage, report sharing, generated PNG, and graceful intake fallback tested successfully. Remote Supabase, live Gemini extraction, Resend delivery, deployed Lighthouse scores (local mobile: Performance 100, Accessibility 100, Best Practices 100), public repository, six-day history, and real conversations remain pending. DeepSeek currently offers two direct inference model IDs; both are included.
 
 Meterline is fictional and the 20% capacity discount is an assignment assumption.
 
