@@ -1,7 +1,7 @@
 import express from 'express';
 import {randomUUID} from 'node:crypto';
 import {readFileSync} from 'node:fs';
-import sharp from 'sharp';
+import {ogPng} from './og.ts';
 import {models} from './catalog.ts';
 import {calculateReport} from './engine.ts';
 import {leadSchema} from './schema.ts';
@@ -57,8 +57,7 @@ app.post('/api/leads',async(req,res)=>{
 });
 app.get('/r/:id/og.png',async(req,res)=>{
  const report=uuid.test(req.params.id)?await store.getReport(req.params.id):null;if(!report){res.sendStatus(404);return;}
- const svg='<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="1200" height="630" fill="#ffffff"/><rect width="1200" height="16" fill="#14181c"/><g fill="#14181c" font-family="sans-serif"><text x="80" y="130" font-size="40" font-weight="bold">Trimline</text><text x="80" y="460" font-size="42">potential annual LLM savings</text></g><text x="74" y="380" font-size="150" font-weight="bold" fill="#b23a0b" font-family="sans-serif">'+money(report.annual)+'</text><rect x="80" y="510" width="1040" height="2" fill="#14181c"/><text x="80" y="565" font-size="28" fill="#565e66" font-family="sans-serif">A free cost report by Meterline</text></svg>';
- res.type('png').set('Cache-Control','public,max-age=86400').send(await sharp(Buffer.from(svg)).png().toBuffer());
+ res.type('png').set('Cache-Control','public,max-age=86400').send(await ogPng(money(report.annual)));
 });
 app.get('/r/:id',async(req,res)=>{
  const report=uuid.test(req.params.id)?await store.getReport(req.params.id):null;if(!report){res.status(404).send('Report not found');return;}
