@@ -6,11 +6,12 @@ import {models} from './catalog.ts';
 import {calculateReport} from './engine.ts';
 import {leadSchema} from './schema.ts';
 import {extractWorkload,MAX_DESCRIPTION,RESERVATION_CENTS,DAILY_CAP_CENTS} from './intake.ts';
-import {Store} from './store.ts';
+import {Store,StoreUnavailable} from './store.ts';
 export function createApp(store=new Store()){
 const app=express();
-const publicOrigin=process.env.PUBLIC_ORIGIN??'http://localhost:3000';
-if(process.env.TRUST_PROXY==='1') app.set('trust proxy',1);
+const vercelHost=process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const publicOrigin=process.env.PUBLIC_ORIGIN??(vercelHost?'https://'+vercelHost:'http://localhost:3000');
+if(process.env.TRUST_PROXY==='1'||process.env.VERCEL) app.set('trust proxy',1);
 app.disable('x-powered-by');
 app.use((req,res,next)=>{
  res.set({'X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin','X-Frame-Options':'DENY','Content-Security-Policy':"default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'"});
@@ -69,6 +70,7 @@ const home='<meta property="og:title" content="Trimline: see what your LLM bill 
 app.get(['/','/index.html'],(_req,res)=>res.type('html').send(html.replace('<!-- social -->',home)));
 app.use(express.static('public',{index:false}));
 app.use((err:unknown,_req:express.Request,res:express.Response,_next:express.NextFunction)=>{
+ if(err instanceof StoreUnavailable){res.status(503).json({error:'Saving reports is not set up on this server yet.'});return;}
  console.error('Request failed',err instanceof Error?err.name:'unknown');
  res.status(500).json({error:'Something went wrong. Please try again.'});
 });
