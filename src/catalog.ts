@@ -21,6 +21,8 @@ export const models: Model[] = [
  {id:'gpt-6.2-sol',name:'GPT-6.2 Sol',provider:'OpenAI',input:2,output:10,cache:.1,write:2.5,minPrefix:1024,batch:.5,context:1050000,maxOutput:128000,tiers:balanced,source:openai,evidence:'https://developers.openai.com/api/docs/models/compare?model=gpt-6-luna'},
  {id:'gpt-6-luna',name:'GPT-6 Luna',provider:'OpenAI',input:.1,output:.5,cache:.01,write:.125,minPrefix:1024,batch:.5,context:1050000,maxOutput:128000,tiers:small,source:openai,evidence:'https://developers.openai.com/api/docs/models/gpt-6-luna'},
  {id:'claude-fable-5-2',name:'Claude Fable 5.2',provider:'Anthropic',input:8,output:40,cache:.2,write:10,minPrefix:512,batch:.5,context:1000000,maxOutput:128000,tiers:all,source:claude,evidence:'https://platform.claude.com/docs/en/models/overview'},
+ {id:'claude-opus-5-6',name:'Claude Opus 5.6',provider:'Anthropic',input:4,output:20,cache:.2,write:5,minPrefix:512,batch:.5,context:1000000,maxOutput:128000,tiers:all,source:claude,evidence:'https://platform.claude.com/docs/en/models/overview'},
+ {id:'claude-sonnet-5-6',name:'Claude Sonnet 5.6',provider:'Anthropic',input:2,output:10,cache:.1,write:2.5,minPrefix:512,batch:.5,context:1000000,maxOutput:128000,tiers:balanced,source:claude,evidence:'https://platform.claude.com/docs/en/models/overview'},
  {id:'claude-sonnet-5-5',name:'Claude Sonnet 5.5',provider:'Anthropic',input:2,output:10,cache:.1,write:2.5,minPrefix:512,batch:.5,context:1000000,maxOutput:128000,tiers:balanced,source:claude,evidence:'https://platform.claude.com/docs/en/models/overview'},
  {id:'claude-haiku-5-5',name:'Claude Haiku 5.5',provider:'Anthropic',input:.1,output:.5,cache:.01,write:.125,minPrefix:512,batch:.5,context:1000000,maxOutput:128000,tiers:small,source:claude,evidence:'https://platform.claude.com/docs/en/models/overview'},
  {id:'gemini-4-carbon',name:'Gemini Carbon',provider:'Google',input:4,output:20,cache:.2,minPrefix:2048,batch:.5,context:1000000,maxOutput:1000000,tiers:all,source:gemini,evidence:'https://aistudio.google.com/docs/models/gemini-4-carbon'},
@@ -31,9 +33,9 @@ export const models: Model[] = [
  {id:'ministral-3b-2512',name:'Ministral 3B',provider:'Mistral',input:.1,output:.1,batch:.5,context:256000,maxOutput:32000,tiers:[1,1,1,1,1,1],source:'https://docs.mistral.ai/models/ministral-3-3b-25-12',evidence:'https://docs.mistral.ai/models/ministral-3-3b-25-12'},
  {id:'deepseek-v4-pro',name:'DeepSeek V4 Pro',provider:'DeepSeek',input:1.32,output:3.96,cache:.044,minPrefix:1024,context:1000000,maxOutput:384000,tiers:[2,3,2,3,2,3],source:deepseek,evidence:deepseek},
  {id:'deepseek-flash',name:'DeepSeek V4.1 Flash',provider:'DeepSeek',input:.3,output:1.2,cache:.006,minPrefix:1024,context:1000000,maxOutput:384000,tiers:balanced,source:deepseek,evidence:deepseek},
- {id:'together-kimi-k3',name:'Kimi K3',provider:'Together AI',input:3,output:15,cache:.3,minPrefix:2048,context:128000,maxOutput:32000,tiers:[2,3,2,3,2,3],source:together,evidence:'https://www.together.ai/models/kimi-k3'},
- {id:'together-glm-5.3-flash',name:'GLM 5.3 Flash',provider:'Together AI',input:.15,output:.5,cache:.03,minPrefix:2048,context:128000,maxOutput:32000,tiers:balanced,source:together,evidence:'https://www.together.ai/models/glm-5-3-flash'},
- {id:'together-qwen3.5-9b',name:'Qwen3.5 9B',provider:'Together AI',input:.17,output:.25,context:128000,maxOutput:32000,tiers:small,source:together,evidence:'https://www.together.ai/models/qwen3-5-9b'}
+ {id:'together-kimi-k3',name:'Kimi K3',provider:'Together AI',input:3,output:15,cache:.3,minPrefix:2048,context:1000000,maxOutput:32000,tiers:[2,3,2,3,2,3],source:together,evidence:'https://www.together.ai/models/kimi-k3'},
+ {id:'together-glm-5.3-flash',name:'GLM 5.3 Flash',provider:'Together AI',input:.15,output:.5,cache:.03,minPrefix:2048,context:1000000,maxOutput:32000,tiers:balanced,source:together,evidence:'https://www.together.ai/models/glm-5-3-flash'},
+ {id:'together-qwen3.5-9b',name:'Qwen3.5 9B',provider:'Together AI',input:.17,output:.25,context:262144,maxOutput:32000,tiers:small,source:together,evidence:'https://www.together.ai/models/qwen3-5-9b'}
 ];
 export const modelById = new Map(models.map(model=>[model.id,model]));
 export function tier(model:Model, task:Task):Tier { return model.tiers[tasks.indexOf(task)]; }

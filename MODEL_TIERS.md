@@ -1,6 +1,6 @@
 # Model tiers
 
-1 Economy / 2 Balanced / 3 Frontier. These are judgment-based task-specific screening tiers, not equivalent accuracy guarantees. Task columns follow the engine order. Provider model documentation and benchmark pages are linked for each placement. Checked 2026-12-21.
+1 Economy / 2 Balanced / 3 Frontier. These are judgment-based task-specific screening tiers, not equivalent accuracy guarantees. Task columns follow the engine order. Provider model documentation and benchmark pages are linked for each placement. Checked 2026-12-25.
 
 | Model | Chat | Classification / extraction | Summarisation | Code | RAG / Q&A | Agentic | Evidence |
 |---|---:|---:|---:|---:|---:|---:|---|
@@ -8,6 +8,8 @@
 | GPT-6.2 Sol | 2 | 3 | 2 | 2 | 2 | 2 | [Provider documentation](https://developers.openai.com/api/docs/models/compare?model=gpt-6-luna) |
 | GPT-6 Luna | 1 | 2 | 1 | 1 | 1 | 1 | [Provider documentation](https://developers.openai.com/api/docs/models/gpt-6-luna) |
 | Claude Fable 5.2 | 3 | 3 | 3 | 3 | 3 | 3 | [Provider documentation](https://platform.claude.com/docs/en/models/overview) |
+| Claude Opus 5.6 | 3 | 3 | 3 | 3 | 3 | 3 | [Provider documentation](https://platform.claude.com/docs/en/models/overview) |
+| Claude Sonnet 5.6 | 2 | 3 | 2 | 2 | 2 | 2 | [Provider documentation](https://platform.claude.com/docs/en/models/overview) |
 | Claude Sonnet 5.5 | 2 | 3 | 2 | 2 | 2 | 2 | [Provider documentation](https://platform.claude.com/docs/en/models/overview) |
 | Claude Haiku 5.5 | 1 | 2 | 1 | 1 | 1 | 1 | [Provider documentation](https://platform.claude.com/docs/en/models/overview) |
 | Gemini Carbon | 3 | 3 | 3 | 3 | 3 | 3 | [Provider documentation](https://aistudio.google.com/docs/models/gemini-4-carbon) |
@@ -25,6 +27,7 @@
 ## Placement reasoning
 
 - OpenAI Astra is the flagship for demanding work; Sol is positioned for coding and everyday agentic workflows; Luna is for focused high-volume tasks. Assign Sol higher confidence on simple structured extraction and Luna a balanced classification tier, screening it conservatively on long or complex tasks.
+- Anthropic recommends Opus 5.6 as the starting point for most workloads, so it sits at frontier; Sonnet 5.6 takes the same balanced placement as Sonnet 5.5.
 - Anthropic Fable is positioned for challenging reasoning and long-horizon work, Sonnet for the balance of speed and capability, Haiku for classification, extraction and routing. This supports balanced classification for Haiku and conservative economy grades elsewhere.
 - Google Carbon is documented for complex engineering, accuracy and multi-step agents, Hydrogen for everyday work, Flash-Lite for simple data processing. The corresponding capability grades reflect these intended uses.
 - Mistral Large is positioned for agentic coding and offers structured outputs, Small combines instruction and reasoning, and Ministral 3B is a compact edge model. Grant Large frontier placement only for documented agentic/code strengths and structured tasks; Small gets balanced general tiers. The 3B model remains economy across tasks.

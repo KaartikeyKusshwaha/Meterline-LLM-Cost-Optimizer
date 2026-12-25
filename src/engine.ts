@@ -3,7 +3,7 @@ import {workloadSchema,type Workload} from './schema.ts';
 export const CACHE_HIT=.8;
 export const COMMIT_DISCOUNT=.2;
 export const ROUTING_SPLIT=.2;
-export const pricingDate='2026-12-21';
+export const pricingDate='2026-12-25';
 export const leverNames=['downgrade','routing','caching','batch'] as const;
 export type Lever=typeof leverNames[number];
 const required={frontier:3,balanced:2,cheapest:1};
@@ -32,9 +32,11 @@ export function calculateLine(line:Workload) {
  const current=modelById.get(line.modelId)!;
  const cost=listCost(line,current);
  const eligible=models.filter(m=>fits(line,m)&&tier(m,line.task)>=required[line.quality]);
- const ranked=eligible.map(model=>({model,...scenario(line,model),tier:tier(model,line.task)})).sort((a,b)=>a.total-b.total||a.base-b.base||a.model.id.localeCompare(b.model.id));
+ const ranked=eligible.map(model=>({model,...scenario(line,model),tier:tier(model,line.task)})).sort((a,b)=>a.total-b.total||a.base-b.base||models.indexOf(a.model)-models.indexOf(b.model));
  const currentScenario=scenario(line,current);
- const best=ranked[0] && ranked[0].total<currentScenario.total && ranked[0].base<=cost ? ranked[0]:{model:current,...currentScenario,tier:tier(current,line.task)};
+ // A switch must not raise the list price, so skip candidates that only win through discounts.
+ const switchTo=ranked.find(x=>x.base<=cost);
+ const best=switchTo && switchTo.total<currentScenario.total ? switchTo:{model:current,...currentScenario,tier:tier(current,line.task)};
  // Routing is an alternative to replacing the model. Keep at least 80% on the original,
  // apply only to easy classification/chat/summarisation and never relax a frontier requirement.
  const routingCandidate=line.quality!=='frontier'&&tier(current,line.task)>=required[line.quality]&&['chat','classification','summarisation'].includes(line.task)

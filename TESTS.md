@@ -1,6 +1,8 @@
 # Tests
 
-Run npm test with Node 22. All tests are in tests/engine.test.ts.
+Run `npm test` with Node 22. 28 tests in two files; none calls an external API.
+
+## tests/engine.test.ts (18)
 
 | Test | Coverage |
 | --- | --- |
@@ -18,13 +20,26 @@ Run npm test with Node 22. All tests are in tests/engine.test.ts.
 | valid structured intake preserves inferred fields | Valid extraction schema |
 | unknown fields cannot leak to public report | Strict allowlist |
 | storage atomic budget reservation and lead isolation | SQLite cap and PII separation |
+| routing keeps 80 percent on an eligible balanced model | Routing split reconciles |
+| frontier workloads never route to lower tiers | Routing exclusion |
+| intake calls only fixed free-tier model and validates structured response | LLM output validation |
+| intake rejects invalid provider JSON and upstream failure | LLM output validation and failure |
 
-Local browser flow additionally verified using an existing Playwright installation: landing, example workloads, draft restored after reload, AI unavailable message, report generation, PNG signature, public metadata, synthetic email save with external email disabled, public report reload, and a 390px viewport. The tests did not call external APIs. Live credentials and deployed Lighthouse checks remain required.
+## tests/server.test.ts (10)
 
+| Test | Coverage |
+| --- | --- |
+| public report never contains lead email or company | Email and company stay out of public data |
+| shared report has social tags and a PNG preview | Open Graph tags and PNG |
+| intake without a key falls back to the manual form | Manual fallback without a key |
+| over-long descriptions are rejected | Input length limit |
+| invalid workloads and emails are rejected | Input validation |
+| lead form is rate limited per IP | Per-IP rate limit |
+| cross-origin posts are refused | Origin check |
+| reservation covers the worst-case intake price and keeps the daily cap at $5 | Spend cap holds in the worst case |
+| catalog covers six providers with at least three models each except DeepSeek | Provider coverage |
+| a switch never raises the list price | Switches never raise list price |
 
-Additional tests: routing retains 80% current traffic and reconciles savings; frontier workloads exclude routing. 18 total tests.
-Local mobile Lighthouse (landing, localhost): Performance 99; Accessibility 100; Best Practices 100. The deployed URL must be checked separately.
+## Browser and Lighthouse checks (2026-12-25, localhost)
 
-
-Two mocked HTTP intake tests verify the fixed free-tier endpoint and structured response, and reject invalid JSON or upstream failure. No real external request is made.
-
+Example workloads, draft restored after reload, already-efficient result, email save with delivery disabled, desktop and 375px widths, no console errors. Lighthouse 13.5.0 mobile scored 100 for performance, accessibility and best practices on the landing page and a report page. Live Gemini, Supabase, Resend and the deployed URL are not yet tested.
