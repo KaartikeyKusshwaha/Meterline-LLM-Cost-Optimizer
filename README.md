@@ -2,7 +2,7 @@
 
 Trimline is a free LLM cost optimizer for engineering leads and founders who need to understand and reduce API spend. It compares eligible models and provider pricing levers, generates a cost report, and gives teams a private contact form and a public share link.
 
-**Deployment URL:** Pending approved deployment.
+**Deployment URL:** https://trimline-llm-cost.vercel.app
 **Demo video:** Pending. `docs/demo.mp4` shows an earlier design and needs re-recording.
 
 ## Screenshots
@@ -35,6 +35,10 @@ Manual mode works immediately with SQLite. Production requires Supabase, includi
 ## Deploy
 
 Import this repository into a Node-compatible host. `render.yaml` configures Render, select Node 22, use npm ci for build and npm start for start, and configure NODE_ENV=production plus the environment variables above. Configure the database and verify email and intake. After deployment, run Lighthouse mobile on the production URL and add results and live URL here.
+
+### Vercel
+
+`vercel.json` routes every request to `api/index.ts`. Connect a Neon database from the Vercel Marketplace (it sets `DATABASE_URL`; tables are created on first use), add `GEMINI_API_KEY` and, for email, `RESEND_API_KEY` and `EMAIL_FROM` in the project settings, then run `vercel deploy --prod`.
 
 ## Check
 
