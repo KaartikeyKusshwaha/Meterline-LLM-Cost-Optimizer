@@ -11,7 +11,18 @@
 
 **Tomorrow:** Validate live intake using an approved free-tier key, conduct a real user interview, and refine based on that feedback.
 
-Entries for Days 2–6 are pending actual work. Record the brief's actual release date and each real day's work in the required format, including zero-hour days when applicable.
+## Day 5 — 2026-12-25
+**Hours worked:** To be filled in by applicant (implementation was AI-assisted).
+
+**Shipped today:** Rechecked prices and context windows, added Claude Opus 5.6 and Sonnet 5.6, raised the intake cap from 5 to 500 calls a day within $5, redesigned the interface, added server tests (28 total) and a Render config.
+
+**Learned:** The earlier spend reservation was about 200 times the real cost of a call.
+
+**Stuck on:** Deployment, live Gemini, Supabase and Resend keys, and user interviews.
+
+**Tomorrow:** Deploy, test live services and hold interviews.
+
+Entries for Days 2–4 (22–24 December) and Day 6 are still to be written by the applicant; a day without work is recorded as 0 hours with a reason. Record the brief's actual release date and each real day's work in the required format, including zero-hour days when applicable.
 
 
 
