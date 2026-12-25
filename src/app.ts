@@ -10,7 +10,7 @@ import {Store,StoreUnavailable} from './store.ts';
 export function createApp(store=new Store()){
 const app=express();
 const vercelHost=process.env.VERCEL_PROJECT_PRODUCTION_URL;
-const publicOrigin=process.env.PUBLIC_ORIGIN??(vercelHost?'https://'+vercelHost:'http://localhost:3000');
+const publicOrigin=process.env.PUBLIC_ORIGIN??process.env.RENDER_EXTERNAL_URL??(vercelHost?'https://'+vercelHost:'http://localhost:3000');
 if(process.env.TRUST_PROXY==='1'||process.env.VERCEL) app.set('trust proxy',1);
 app.disable('x-powered-by');
 app.use((req,res,next)=>{
