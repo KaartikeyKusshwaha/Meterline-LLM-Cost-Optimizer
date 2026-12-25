@@ -2,7 +2,7 @@
 
 Trimline is a free LLM cost optimizer for engineering leads and founders who need to understand and reduce API spend. It compares eligible models and provider pricing levers, generates a cost report, and gives teams a private contact form and a public share link.
 
-**Deployment URL:** https://trimline-llm-cost.vercel.app
+**Deployment URL:** https://trimline-iis4.onrender.com (free plan: the first visit after a quiet spell can take up to a minute)
 **Demo video:** Pending. `docs/demo.mp4` shows an earlier design and needs re-recording.
 
 ## Screenshots
@@ -58,7 +58,7 @@ npm test
 
 ## Status
 
-Local manual flow, storage, report sharing, generated PNG, and graceful intake fallback tested successfully. Remote Supabase, live Gemini extraction, Resend delivery, deployed Lighthouse scores (local mobile: Performance 100, Accessibility 100, Best Practices 100), public repository, six-day history, and real conversations remain pending. DeepSeek currently offers two direct inference model IDs; both are included.
+Report creation, Postgres storage, sharing, generated PNG, lead capture and the intake fallback are tested on the live site, where the landing page scores 100 for mobile Performance, Accessibility and Best Practices (docs/lighthouse-render.json). Live Gemini extraction, Resend delivery, Supabase, six-day history and real conversations remain pending. DeepSeek currently offers two direct inference model IDs; both are included.
 
 Meterline is fictional and the 20% capacity discount is an assignment assumption.
 
