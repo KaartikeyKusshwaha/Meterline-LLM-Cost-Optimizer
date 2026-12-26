@@ -1,6 +1,6 @@
 # Tests
 
-Run `npm test` with Node 22. 28 tests in two files; none calls an external API.
+Run `npm test` with Node 22. 30 tests in three files; none calls an external API.
 
 ## tests/engine.test.ts (18)
 
@@ -25,7 +25,11 @@ Run `npm test` with Node 22. 28 tests in two files; none calls an external API.
 | intake calls only fixed free-tier model and validates structured response | LLM output validation |
 | intake rejects invalid provider JSON and upstream failure | LLM output validation and failure |
 
-## tests/server.test.ts (10)
+## tests/store.test.ts (1)
+
+Runs the Postgres queries against an in-memory Postgres (PGlite): reports, leads and atomic caps.
+
+## tests/server.test.ts (11)
 
 | Test | Coverage |
 | --- | --- |
@@ -42,4 +46,4 @@ Run `npm test` with Node 22. 28 tests in two files; none calls an external API.
 
 ## Browser and Lighthouse checks (2026-12-25, localhost)
 
-Example workloads, draft restored after reload, already-efficient result, email save with delivery disabled, desktop and 375px widths, no console errors. Lighthouse 13.5.0 mobile scored 100 for performance, accessibility and best practices on the landing page and a report page. Live Gemini, Supabase, Resend and the deployed URL are not yet tested.
+Example workloads, draft restored after reload, already-efficient result, email save with delivery disabled, desktop and 375px widths, no console errors. Lighthouse 13.5.0 mobile scored 100 for performance, accessibility and best practices on the landing page and a report page. On the live Render site, report creation, reload, share page, preview image, lead capture and the intake fallback were checked, and the landing page scored 100 in the same Lighthouse categories. Live Gemini, Supabase and Resend are not yet tested.

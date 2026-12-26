@@ -2,7 +2,7 @@
 
 Trimline is a free LLM cost optimizer for engineering leads and founders who need to understand and reduce API spend. It compares eligible models and provider pricing levers, generates a cost report, and gives teams a private contact form and a public share link.
 
-**Deployment URL:** https://trimline-llm-cost.vercel.app
+**Deployment URL:** https://trimline-iis4.onrender.com (free plan: the first visit after a quiet spell can take up to a minute)
 **Demo video:** Pending. `docs/demo.mp4` shows an earlier design and needs re-recording.
 
 ## Screenshots
@@ -30,11 +30,11 @@ Open http://localhost:3000. For configuration copy .env.example to .env, fill in
 node --env-file=.env --experimental-strip-types src/server.ts
 ```
 
-Manual mode works immediately with SQLite. Production requires Supabase, including running supabase/schema.sql from the project SQL editor. Use a dedicated **free-tier** Google AI Studio API key for GEMINI_API_KEY. Optional Resend transactional email requires RESEND_API_KEY and a verified EMAIL_FROM. PUBLIC_ORIGIN must be the actual public HTTPS URL; PORT is supplied by the host. TRUST_PROXY=1 only behind a verified single-hop reverse proxy that replaces forwarded headers. Production without Supabase fails closed. Keep secrets in host environment variables.
+Manual mode works immediately with SQLite. Production needs a database: any Postgres `DATABASE_URL` (tables are created on first use), or Supabase after running supabase/schema.sql in its SQL editor. Use a dedicated **free-tier** Google AI Studio API key for GEMINI_API_KEY. Optional Resend transactional email requires RESEND_API_KEY and a verified EMAIL_FROM. PUBLIC_ORIGIN must be the actual public HTTPS URL; PORT is supplied by the host. TRUST_PROXY=1 only behind a verified single-hop reverse proxy that replaces forwarded headers. Production without Supabase fails closed. Keep secrets in host environment variables.
 
 ## Deploy
 
-Import this repository into a Node-compatible host. `render.yaml` configures Render, select Node 22, use npm ci for build and npm start for start, and configure NODE_ENV=production plus the environment variables above. Configure the database and verify email and intake. After deployment, run Lighthouse mobile on the production URL and add results and live URL here.
+[Deploy to Render](https://render.com/deploy?repo=https://github.com/KaartikeyKusshwaha/Meterline-LLM-Cost-Optimizer): `render.yaml` creates the web service and a Postgres database and connects them. Add `GEMINI_API_KEY` and, for email, `RESEND_API_KEY` and `EMAIL_FROM` if wanted. Render's free web service sleeps when idle, and its free database expires after 30 days.
 
 ### Vercel
 
@@ -58,7 +58,7 @@ npm test
 
 ## Status
 
-Local manual flow, storage, report sharing, generated PNG, and graceful intake fallback tested successfully. Remote Supabase, live Gemini extraction, Resend delivery, deployed Lighthouse scores (local mobile: Performance 100, Accessibility 100, Best Practices 100), public repository, six-day history, and real conversations remain pending. DeepSeek currently offers two direct inference model IDs; both are included.
+Report creation, Postgres storage, sharing, generated PNG, lead capture and the intake fallback are tested on the live site, where the landing page scores 100 for mobile Performance, Accessibility and Best Practices (docs/lighthouse-render.json). Live Gemini extraction, Resend delivery, Supabase, six-day history and real conversations remain pending. DeepSeek currently offers two direct inference model IDs; both are included.
 
 Meterline is fictional and the 20% capacity discount is an assignment assumption.
 
