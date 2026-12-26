@@ -1,3 +1,4 @@
+import {ogSvg} from '../src/og.ts';
 import {test,before,after} from 'node:test';
 import assert from 'node:assert/strict';
 import type {Server} from 'node:http';
@@ -66,4 +67,10 @@ test('catalog covers six providers with at least three models each except DeepSe
 });
 test('a switch never raises the list price',()=>{
  for(const model of models){const r=calculateLine({...line,modelId:model.id,inputTokens:1000,quality:'cheapest',batchable:100});assert.ok(r.savings.downgrade>=0&&r.optimized<=r.currentCost+1e-9,model.id);}
+});
+
+test('share image draws its text as paths, so it needs no system fonts',()=>{
+ const svg=ogSvg('$79,811');
+ assert.ok(!svg.includes('<text'));
+ assert.equal(svg.match(/<path /g)?.length,4);
 });
