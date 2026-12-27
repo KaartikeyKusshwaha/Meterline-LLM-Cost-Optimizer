@@ -64,8 +64,8 @@ Each step had been reasonable, but the direction was wrong. I learned to check w
 ## 5. Self-rating
 
 - **Discipline: 4/10.** The work was concentrated on a few days and not spread across the week, and my commit history shows it.
-- **Code quality: 7/10.** The code is typed, linted and covered by 32 tests, but the storage layer supports three databases when the live site needs only one.
-- **Design sense: 7/10.** I rejected a generic first design in favour of a plain cost statement that suits the subject, though I have not yet watched real users try it.
+- **Code quality: 7/10.** The code is typed, linted and covered by 35 tests, but the storage layer supports three databases when the live site needs only one.
+- **Design sense: 7/10.** I rejected a generic first design in favour of a plain cost statement that suits the subject, but three people who tried it still found confusing labels and a sales offer placed too early.
 - **Problem-solving: 7/10.** The hardest problems were found and fixed by testing on the live site, but deploying on the first day would have exposed them much sooner.
 - **Product thinking: 6/10.** The tool tells people honestly when there is little to save and asks for an email only after showing the result, but emails can reach only my own address until a domain is verified.
 
