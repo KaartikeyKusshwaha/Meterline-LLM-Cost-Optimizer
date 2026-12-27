@@ -51,7 +51,7 @@ I talked to three people who tried the live tool, and each also answered the sam
 
 **Most surprising:** For a voice product the LLM is a small part of the AI bill, and most of it is speech. A tool that prices only LLM tokens misses the larger number. Sanidhya's best saving is also not on our list: pre-recording fixed script lines, "so we don't pay to generate the same audio on every call".
 
-**What it changed:** The Meterline offer now comes after the workload breakdown, so people see the evidence before the pitch. Sanidhya's questions about the $0 caching result and public links matched the other two conversations, which is why those were fixed first. Speech pricing and Groq-hosted models are not covered yet. Adding speech would mean a different unit, minutes and not tokens, so it is a product decision for later. Sanidhya also asked to paste a prompt or upload usage, because their average token counts are not something they know offhand.
+**What it changed:** The Meterline offer now comes after the workload breakdown, so people see the evidence before the pitch. Sanidhya also asked why caching showed $0, as Atharva did, and all three wanted the public link mentioned before calculating, so both were fixed first. Speech pricing and Groq-hosted models are not covered yet. Adding speech would mean a different unit, minutes and not tokens, so it is a product decision for later. Sanidhya also asked to paste a prompt or upload usage, because their average token counts are not something they know offhand.
 
 ## What all three agreed on
 
