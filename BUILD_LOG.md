@@ -66,7 +66,7 @@ This retrospective follows the reorganized commit history. Dates group related c
 
 **Estimated hours:** 2.5
 
-**Shipped today:** Fixed visitor limits behind Render's proxies and rejected requests with guessed intake IDs. Recorded the live email test, documented the recipient restriction and completed the retrospective. Collected written feedback from three people and fixed what they found: same-model savings shown separately, reasons for $0 caching, a public-link notice and a later sales offer.
+**Shipped today:** Fixed visitor limits behind Render's proxies and rejected requests with guessed intake IDs. Recorded the live email test, documented the recipient restriction and completed the retrospective. Talked to three people who tried the tool, collected their written answers and fixed what they found: same-model savings shown separately, reasons for $0 caching, a public-link notice and a later sales offer.
 
 **Learned:** Testing through the public URL exposed proxy behavior that local API tests missed. The email test also showed how domain verification affects who can receive reports.
 

@@ -1,6 +1,6 @@
 # Customer conversations
 
-Three people tried the live tool on 27 December 2026 and answered the same ten questions in writing. Quotes are their own words. People are identified by initials or first name.
+I talked to three people who tried the live tool, and each also answered the same ten questions in writing. The quotes come from their written answers. People are identified by initials or first name.
 
 ## Conversation 1
 
