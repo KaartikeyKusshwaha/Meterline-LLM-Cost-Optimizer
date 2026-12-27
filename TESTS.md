@@ -1,6 +1,6 @@
 # Tests
 
-Run `npm test` with Node 22. 35 tests in three files; none calls an external API.
+Run `npm test` with Node 22. 36 tests in three files; none calls an external API.
 
 ## tests/engine.test.ts (21)
 
@@ -32,7 +32,7 @@ Run `npm test` with Node 22. 35 tests in three files; none calls an external API
 
 Runs the Postgres queries against an in-memory Postgres (PGlite): reports, leads and atomic caps.
 
-## tests/server.test.ts (13)
+## tests/server.test.ts (14)
 
 | Test | Coverage |
 | --- | --- |

@@ -4,6 +4,8 @@ Trimline is a free LLM cost optimizer for engineering leads and founders who nee
 
 **Deployment URL:** https://trimline-iis4.onrender.com (free plan: the first visit after a quiet spell can take up to a minute)
 
+**Demo video:** https://drive.google.com/file/d/1WfqxfSyw6vY_SDyQKYl7O3ZsnR0AyD5C/view?usp=sharing
+
 ## Screenshots
 
 ![Landing](docs/screenshots/01-landing.png)

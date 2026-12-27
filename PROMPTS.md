@@ -11,7 +11,7 @@ Allowed models: [generated from catalog; exact expanded list below].
 
 The response JSON Schema is declared in src/schema.ts and sent as responseJsonSchema. Its root is an object with lines (1–8 entries). Each entry has exactly line and inferred. The line requires modelId (catalog enum), requests (integer), inputTokens (integer), outputTokens (integer), task (chat/classification/summarisation/code/rag/agentic), quality (frontier/balanced/cheapest), repeatedPrefix and batchable (number). inferred is an array of those eight field names. Additional properties are forbidden. Server-side Zod also bounds numbers and validates context/output limits. Unknown IDs and percentages above 100 are tested as invalid.
 
-The LLM handles natural language extraction only. The fixed defaults make missing information editable and visible. Separating data from instructions mitigates prompt injection; the schema and deterministic engine constrain the output. We use Gemini 3.1 Flash-Lite's free tier with a 12-second timeout, 2,048 output token ceiling and one attempt. Live checks on 2026-12-25 against the deployed site:
+The LLM handles natural language extraction only. The fixed defaults make missing information editable and visible. Separating data from instructions mitigates prompt injection; the schema and deterministic engine constrain the output. We use Gemini 3.1 Flash-Lite's free tier with a 12-second timeout, 2,048 output token ceiling and one retry after a provider failure. Live checks on 2026-12-25 against the deployed site:
 
 | Input | Result |
 |---|---|

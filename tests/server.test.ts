@@ -57,7 +57,7 @@ test('reservation covers the worst-case intake price and keeps the daily cap at 
  // A byte per token is a deliberately pessimistic bound for the prompt, schema and description.
  const inputTokens=Buffer.byteLength(SYSTEM_PROMPT+JSON.stringify(intakeJsonSchema))+MAX_DESCRIPTION*4;
  const dollars=(inputTokens*.25+MAX_OUTPUT_TOKENS*1.5)/1e6;
- assert.ok(dollars<=RESERVATION_CENTS/100,String(dollars));
+ assert.ok(dollars*2<=RESERVATION_CENTS/100,String(dollars));
  assert.equal(DAILY_CAP_CENTS,500);
 });
 test('catalog covers six providers with at least three models each except DeepSeek',()=>{
@@ -88,4 +88,15 @@ test('intake rejects a reply in which every field was guessed',async t=>{
  await assert.rejects(extractWorkload('banana purple','key'));
  inferred=inferred.filter(field=>field!=='requests');
  assert.equal((await extractWorkload('10000 requests','key')).lines.length,1);
+});
+test('intake retries one brief provider failure and no more',async t=>{
+ const line={modelId:'gpt-6-luna',requests:10000,inputTokens:1000,outputTokens:250,task:'chat',quality:'balanced',repeatedPrefix:0,batchable:0};
+ let calls=0,failures=1;
+ t.mock.method(console,'error',()=>{});
+ t.mock.method(globalThis,'fetch',async()=>++calls<=failures?new Response('',{status:503}):new Response(JSON.stringify({candidates:[{content:{parts:[{text:JSON.stringify({lines:[{line,inferred:[]}]})}]}}]})));
+ assert.equal((await extractWorkload('10000 chats','key')).lines.length,1);
+ assert.equal(calls,2);
+ calls=0;failures=9;
+ await assert.rejects(extractWorkload('10000 chats','key'));
+ assert.equal(calls,2);
 });
