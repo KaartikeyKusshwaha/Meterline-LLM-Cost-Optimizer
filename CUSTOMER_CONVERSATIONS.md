@@ -1,12 +1,12 @@
 # Customer conversations
 
-I talked to three people who tried the live tool, and each also answered the same ten questions in writing. The quotes come from their written answers. People are identified by initials or first name.
+I talked to three people who tried the live tool, and each also answered the same ten questions in writing. The quotes come from their written answers.
 
 ## Conversation 1
 
-- **Name:** R.P.
+- **Name:** Rudra Pratap Singh
 - **Role and stage:** Software developer and third-year B.Tech student, building a personal project called Trenches
-- **Approximate monthly LLM spend:** $0. Runs Qwen3.5 4B locally on Ollama and has used Groq's free tier, so R.P. is a possible future customer and not a current one.
+- **Approximate monthly LLM spend:** $0. Runs Qwen3.5 4B locally on Ollama and has used Groq's free tier, so Rudra is a possible future customer and not a current one.
 
 **In their words**
 
@@ -15,9 +15,9 @@ I talked to three people who tried the live tool, and each also answered the sam
 - "I'd let people change the cache hit rate, and warn them before calculating that report links are public."
 - "The 'describe it in your own words' box is really nice, it filled in my numbers correctly."
 
-**Most surprising:** Price did not drive R.P.'s one switch. They left Groq "because the free limit was too small, not because of price", and their model "had to fit on a 6 GB graphics card".
+**Most surprising:** Price did not drive Rudra's one switch. They left Groq "because the free limit was too small, not because of price", and their model "had to fit on a 6 GB graphics card".
 
-**What it changed:** When the best choice is the current model, the report now says "Keep Claude Haiku 5.5". R.P. also noticed that the report called their model below the quality level and their setup fine at the same time. It now explains that no cheaper model meets the chosen level, and that moving up would cost more. A notice beside the Calculate button says that anyone with the link can see the report. An adjustable cache hit rate is not built yet.
+**What it changed:** When the best choice is the current model, the report now says "Keep Claude Haiku 5.5". Rudra also noticed that the report called their model below the quality level and their setup fine at the same time. It now explains that no cheaper model meets the chosen level, and that moving up would cost more. A notice beside the Calculate button says that anyone with the link can see the report. An adjustable cache hit rate is not built yet.
 
 ## Conversation 2
 
