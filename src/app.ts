@@ -7,6 +7,9 @@ import {calculateReport} from './engine.ts';
 import {leadSchema} from './schema.ts';
 import {extractWorkload,MAX_DESCRIPTION,RESERVATION_CENTS,DAILY_CAP_CENTS} from './intake.ts';
 import {Store,StoreUnavailable} from './store.ts';
+// Render sits behind Cloudflare, so the nearest proxy address changes between requests and would
+// defeat per-visitor limits. Cloudflare sets this header itself; elsewhere a client could forge it.
+export const clientIp=(cloudflare:string|undefined,direct:string|undefined,onRender=process.env.RENDER==='true')=>(onRender?cloudflare:undefined)??direct??'unknown';
 export function createApp(store=new Store()){
 const app=express();
 const vercelHost=process.env.VERCEL_PROJECT_PRODUCTION_URL;
@@ -21,7 +24,7 @@ app.use((req,res,next)=>{
 app.use(express.json({limit:'32kb'}));
 const html=readFileSync('public/index.html','utf8');
 const money=(n:number)=>Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n);
-const ip=(req:express.Request)=>req.ip??'unknown';
+const ip=(req:express.Request)=>clientIp(req.get('cf-connecting-ip'),req.ip);
 const uuid=/^[0-9a-f-]{36}$/i;
 app.get('/api/models',(_req,res)=>res.json(models));
 app.post('/api/intake',async(req,res)=>{

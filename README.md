@@ -58,7 +58,7 @@ npm test
 
 ## Status
 
-Report creation, Postgres storage, sharing, generated PNG, lead capture and the intake fallback are tested on the live site, where the landing page scores 100 for mobile Performance, Accessibility and Best Practices (docs/lighthouse-render.json). Live Gemini extraction, Resend delivery, Supabase, six-day history and real conversations remain pending. DeepSeek currently offers two direct inference model IDs; both are included.
+Report creation, Postgres storage, sharing, generated PNG, lead capture, live Gemini intake and its fallback are tested on the live site, where the landing page scores 100 for mobile Performance, Accessibility and Best Practices (docs/lighthouse-render.json). Resend delivery, Supabase, six-day history and real conversations remain pending. DeepSeek currently offers two direct inference model IDs; both are included.
 
 Meterline is fictional and the 20% capacity discount is an assignment assumption.
 

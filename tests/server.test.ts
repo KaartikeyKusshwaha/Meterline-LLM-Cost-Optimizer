@@ -3,11 +3,11 @@ import {test,before,after} from 'node:test';
 import assert from 'node:assert/strict';
 import type {Server} from 'node:http';
 import type {AddressInfo} from 'node:net';
-import {createApp} from '../src/app.ts';
+import {createApp,clientIp} from '../src/app.ts';
 import {Store} from '../src/store.ts';
 import {calculateLine} from '../src/engine.ts';
 import {models} from '../src/catalog.ts';
-import {RESERVATION_CENTS,DAILY_CAP_CENTS,MAX_OUTPUT_TOKENS,SYSTEM_PROMPT,MAX_DESCRIPTION} from '../src/intake.ts';
+import {extractWorkload,RESERVATION_CENTS,DAILY_CAP_CENTS,MAX_OUTPUT_TOKENS,SYSTEM_PROMPT,MAX_DESCRIPTION} from '../src/intake.ts';
 import {intakeJsonSchema,type Workload} from '../src/schema.ts';
 
 const line:Workload={modelId:'gpt-6.3-astra',requests:100000,inputTokens:2000,outputTokens:400,task:'chat',quality:'balanced',repeatedPrefix:30,batchable:20};
@@ -73,4 +73,19 @@ test('share image draws its text as paths, so it needs no system fonts',()=>{
  const svg=ogSvg('$79,811');
  assert.ok(!svg.includes('<text'));
  assert.equal(svg.match(/<path /g)?.length,4);
+});
+
+test('the Cloudflare address is trusted only on Render',()=>{
+ assert.equal(clientIp('1.1.1.1','2.2.2.2',true),'1.1.1.1');
+ assert.equal(clientIp('1.1.1.1','2.2.2.2',false),'2.2.2.2');
+ assert.equal(clientIp(undefined,'2.2.2.2',true),'2.2.2.2');
+});
+test('intake rejects a reply in which every field was guessed',async t=>{
+ const line={modelId:'gpt-6-luna',requests:10000,inputTokens:1000,outputTokens:250,task:'chat',quality:'balanced',repeatedPrefix:0,batchable:0};
+ const reply=(inferred:string[])=>new Response(JSON.stringify({candidates:[{content:{parts:[{text:JSON.stringify({lines:[{line,inferred}]})}]}}]}));
+ let inferred=Object.keys(line);
+ t.mock.method(globalThis,'fetch',async()=>reply(inferred));
+ await assert.rejects(extractWorkload('banana purple','key'));
+ inferred=inferred.filter(field=>field!=='requests');
+ assert.equal((await extractWorkload('10000 requests','key')).lines.length,1);
 });

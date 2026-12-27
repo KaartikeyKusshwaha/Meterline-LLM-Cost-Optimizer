@@ -22,7 +22,10 @@ export async function extractWorkload(description:string,key:string) {
  const body=await response.json() as {candidates?:{content?:{parts?:{text?:string}[]}}[]};
  const raw=body.candidates?.[0]?.content?.parts?.map(p=>p.text??'').join('');
  if(!raw) throw new Error('No structured response');
- return intakeSchema.parse(JSON.parse(raw));
+ const result=intakeSchema.parse(JSON.parse(raw));
+ // Every field guessed on every line means the text described no workload.
+ if(result.lines.every(({line,inferred})=>Object.keys(line).every(field=>(inferred as string[]).includes(field)))) throw new Error('No workload described');
+ return result;
 }
 
 
