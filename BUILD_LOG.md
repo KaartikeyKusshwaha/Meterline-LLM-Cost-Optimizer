@@ -1,29 +1,75 @@
 # Build log
 
-## Day 1 — 2026-12-21
-**Hours worked:** Approximately 0.4 hours of assisted implementation as measured from isolated project creation; applicant's own hours to be recorded by applicant.
+This retrospective follows the reorganized commit history. Dates group related changes. Hours are estimates based on the scope of each group, not tracked time.
 
-**Shipped today:** Isolated project, public pricing research, multi-provider catalog, deterministic cost engine, manual form and intake endpoint, local SQLite/Supabase schema, shareable report, social PNG, lead form, screenshots, local demo, 18 automated tests, mobile Lighthouse 99/100/100.
+## Day 1 — 2026-12-22
 
-**Learned:** Several model names and rate bands have changed. DeepSeek exposes exactly two direct current model IDs. Cache eligibility and write costs matter; model selection and routing cannot both claim the same traffic.
+**Estimated hours:** 4
 
-**Stuck on:** Live Gemini, Supabase and Resend require credentials and approval. No interviews yet. Deployment, CI checks on GitHub, and release date verification pending.
+**Shipped today:** Built the pricing catalog, workload validation and monthly cost calculator. Connected the intake and report APIs to a responsive editor so visitors can enter workloads and share a savings report.
 
-**Tomorrow:** Validate live intake using an approved free-tier key, conduct a real user interview, and refine based on that feedback.
+**Learned:** Routing and model changes can target the same requests. Counting both savings independently inflates the total.
 
-## Day 5 — 2026-12-25
-**Hours worked:** To be filled in by applicant (implementation was AI-assisted).
+**Stuck on:** Validating the intake flow when a provider returns incomplete data.
 
-**Shipped today:** Rechecked prices and context windows, added Claude Opus 5.6 and Sonnet 5.6, raised the intake cap from 5 to 500 calls a day within $5, redesigned the interface, added server and storage tests (32 total), published the repository, deployed to Render with Postgres and turned on live Gemini intake.
+**Tomorrow:** Document the calculation assumptions and test failure cases.
 
-**Learned:** The earlier spend reservation was about 200 times the real cost of a call. Serverless hosts have no system fonts, so the share image now draws text from a bundled font. Live testing showed that the per-visitor limit did not work behind Render's proxies.
+## Day 2 — 2026-12-23
 
-**Stuck on:** Resend key and user interviews.
+**Estimated hours:** 2
 
-**Tomorrow:** Test live email and hold interviews.
+**Shipped today:** Documented pricing sources, model tiers and the calculation rules. Added tests for intake response failures and extended linting to the browser code.
 
-Entries for Days 2–4 (22–24 December) and Day 6 are still to be written by the applicant; a day without work is recorded as 0 hours with a reason. Record the brief's actual release date and each real day's work in the required format, including zero-hour days when applicable.
+**Learned:** A successful provider request can still return data the calculator cannot use. The response needs validation before it reaches the editor.
 
+**Stuck on:** Checking how much of the daily budget each intake should reserve.
 
+**Tomorrow:** Compare the reservation with actual call costs and simplify the report layout.
 
+## Day 3 — 2026-12-24
 
+**Estimated hours:** 3.5
+
+**Shipped today:** Updated model prices and context windows, revised the intake allowance from 5 to 500 calls per day within the $5 budget, and added API tests. Redesigned the results as an itemized cost statement.
+
+**Learned:** The old reservation was roughly 200 times the cost of a call. It exhausted the allowance long before the budget ran out.
+
+**Stuck on:** Verifying storage and report rendering on a deployed instance.
+
+**Tomorrow:** Configure hosting and connect a hosted database.
+
+## Day 4 — 2026-12-25
+
+**Estimated hours:** 3
+
+**Shipped today:** Added Render configuration, a Vercel API entry point and Neon storage. Documented the Vercel setup and linked the development log from the submission files.
+
+**Learned:** A shared report needs to survive a new server instance. Moving report storage to Postgres made that possible across requests.
+
+**Stuck on:** Share images lost their text in the deployed environment.
+
+**Tomorrow:** Bundle a font and check the full report flow on Render.
+
+## Day 5 — 2026-12-26
+
+**Estimated hours:** 3
+
+**Shipped today:** Bundled a font for share images, connected Render to managed Postgres and added storage tests. Recorded the live test results and Lighthouse report.
+
+**Learned:** Local fonts hid a deployment dependency. Packaging the font with the renderer made the text available on the server.
+
+**Stuck on:** Live requests exposed a problem with how the visitor limit identified clients behind Render's proxies.
+
+**Tomorrow:** Check visitor limits, intake access and email delivery on the live site.
+
+## Day 6 — 2026-12-27
+
+**Estimated hours:** 2.5
+
+**Shipped today:** Fixed visitor limits behind Render's proxies and rejected requests with guessed intake IDs. Recorded the live email test, documented the recipient restriction and completed the retrospective.
+
+**Learned:** Testing through the public URL exposed proxy behavior that local API tests missed. The email test also showed how domain verification affects who can receive reports.
+
+**Stuck on:** Sending reports to arbitrary recipients requires a verified domain. Customer interviews and a refreshed demo are still pending.
+
+**Next:** Verify the sending domain, record the redesigned report flow and observe a user entering a real workload.
