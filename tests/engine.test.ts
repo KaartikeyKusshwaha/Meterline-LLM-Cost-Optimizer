@@ -25,3 +25,18 @@ test('routing keeps 80 percent on an eligible balanced model while using economy
 test('frontier workloads never route to lower tiers',()=>{const r=calculateLine(line);assert.equal(r.routingAlternative,null);close(r.savings.routing,0);});
 test('intake calls only fixed free-tier model and validates structured response',async t=>{const {extractWorkload}=await import('../src/intake.ts');const expected={lines:[{line,inferred:['requests']}]};const fetchMock=t.mock.method(globalThis,'fetch',async (url: string,options:RequestInit)=>{assert.ok(url.includes('gemini-3.1-flash-lite:generateContent'));assert.equal(JSON.parse(String(options.body)).generationConfig.maxOutputTokens,2048);return new Response(JSON.stringify({candidates:[{content:{parts:[{text:JSON.stringify(expected)}]}}]}),{status:200});});assert.deepEqual(await extractWorkload('Example test','synthetic-key'),expected);assert.equal(fetchMock.mock.callCount(),1);});
 test('intake rejects invalid provider JSON and upstream failure',async t=>{const {extractWorkload}=await import('../src/intake.ts');const fetchMock=t.mock.method(globalThis,'fetch',async()=>new Response(JSON.stringify({candidates:[{content:{parts:[{text:'{"lines":[]}' }]}}]}),{status:200}));await assert.rejects(extractWorkload('Example test','synthetic-key'));fetchMock.mock.mockImplementation(async()=>new Response('',{status:503}));await assert.rejects(extractWorkload('Example test','synthetic-key'));});
+test('a $0 caching line explains itself',()=>{
+ const short=calculateLine({...line,inputTokens:3000,quality:'balanced',repeatedPrefix:60});
+ close(short.savings.caching,0);assert.match(short.cacheNote!,/1800 tokens.*2048/);
+ assert.equal(calculateLine({...line,repeatedPrefix:100}).cacheNote,null);
+ assert.equal(calculateLine(line).cacheNote,null);
+});
+test('routing never suggests the model already recommended',()=>{
+ const r=calculateLine({...line,modelId:'claude-fable-5-2',task:'classification',quality:'cheapest'});
+ assert.notEqual(r.routingAlternative?.model,r.recommended);
+});
+test('same-model savings exclude any model change',()=>{
+ const r=calculateReport([{...line,quality:'balanced',repeatedPrefix:100,batchable:50}]);
+ const same=scenario({...line,repeatedPrefix:100,batchable:50},modelById.get(line.modelId)!);
+ close(r.sameModel,same.base-same.total);assert.ok(r.sameModel<r.monthly);
+});

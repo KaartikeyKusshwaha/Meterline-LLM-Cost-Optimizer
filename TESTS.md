@@ -1,8 +1,8 @@
 # Tests
 
-Run `npm test` with Node 22. 32 tests in three files; none calls an external API.
+Run `npm test` with Node 22. 35 tests in three files; none calls an external API.
 
-## tests/engine.test.ts (18)
+## tests/engine.test.ts (21)
 
 | Test | Coverage |
 | --- | --- |
@@ -24,6 +24,9 @@ Run `npm test` with Node 22. 32 tests in three files; none calls an external API
 | frontier workloads never route to lower tiers | Routing exclusion |
 | intake calls only fixed free-tier model and validates structured response | LLM output validation |
 | intake rejects invalid provider JSON and upstream failure | LLM output validation and failure |
+| a $0 caching line explains itself | Reason shown when a repeated prefix saves nothing |
+| routing never suggests the model already recommended | No duplicate suggestion |
+| same-model savings exclude any model change | Caching and batch savings without a switch |
 
 ## tests/store.test.ts (1)
 

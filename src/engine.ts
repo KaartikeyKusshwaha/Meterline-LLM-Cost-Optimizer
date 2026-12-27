@@ -28,6 +28,14 @@ export function scenario(line:Workload,model:Model) {
  const cacheSavings=model.provider==='Mistral'?cacheDelta*(1-line.batchable/100):cacheDelta;
  return {base,caching:cacheSavings,batch:batchDelta,total:Math.max(0,base-cacheSavings-batchDelta)};
 }
+// Says why a repeated prefix earned nothing, so a $0 caching line is never a mystery.
+function cacheNote(line:Workload,model:Model,saved:number):string|null {
+ if(!line.repeatedPrefix||saved>0) return null;
+ if(model.cache===undefined) return 'No caching saving: we found no published cache price for '+model.name+'.';
+ const prefix=Math.round(line.inputTokens*line.repeatedPrefix/100);
+ if(model.minPrefix!==undefined&&prefix<model.minPrefix) return 'No caching saving: your repeated prefix is about '+prefix+' tokens, and '+model.name+' only caches prefixes of '+model.minPrefix+' tokens or more.';
+ return 'No caching saving: at these rates, writing the cache costs as much as it saves on '+model.name+'.';
+}
 export function calculateLine(line:Workload) {
  const current=modelById.get(line.modelId)!;
  const cost=listCost(line,current);
@@ -52,15 +60,17 @@ export function calculateLine(line:Workload) {
  const routing=route?cost-sum('base'):0;
  const savings={downgrade:Math.max(0,downgrade),routing:Math.max(0,routing),caching:sum('caching'),batch:sum('batch')};
  const optimized=sum('total');
+ const belowTier=tier(current,line.task)<required[line.quality];
+ const alternative=routingCandidate&&(route||routingCandidate.model.id!==best.model.id)?routingCandidate:undefined;
  const options=ranked.slice(0,3).map(x=>({id:x.model.id,name:x.model.name,provider:x.model.provider,tier:x.tier,monthly:x.total,input:rates(x.model,line.inputTokens).input,output:rates(x.model,line.inputTokens).output,source:x.model.source}));
- return {line,current:current.name,recommended:route?current.name+' + '+routingCandidate!.model.name:chosen.name,routingAlternative:routingCandidate?{model:routingCandidate.model.name,split:ROUTING_SPLIT,monthlySavings:Math.max(0,currentScenario.total-routedTotal)}:null,reason:route?'Keep 80% on the current model and route 20% of demonstrably easy requests to a cheaper model after evaluation.':chosen.id!==current.id?'Lowest estimated cost among fitting models at the requested quality tier.':tier(current,line.task)<required[line.quality]?'Current model is below the selected quality tier; review the eligible alternatives before changing.':'Keep this model and use eligible pricing levers.',currentCost:cost,optimized,savings,options};
+ return {line,current:current.name,recommended:route?current.name+' + '+routingCandidate!.model.name:chosen.name,sameModel:cost-currentScenario.total,cacheNote:cacheNote(line,chosen,savings.caching),belowTier,routingAlternative:alternative?{model:alternative.model.name,split:ROUTING_SPLIT,monthlySavings:Math.max(0,currentScenario.total-routedTotal)}:null,reason:route?'Keep 80% on the current model and route 20% of demonstrably easy requests to a cheaper model after evaluation.':chosen.id!==current.id?'Lowest estimated cost among fitting models at the requested quality tier.':belowTier?'Your current model is below the quality level you chose, and every model that meets it costs more.':'Keep this model and use eligible pricing levers.',currentCost:cost,optimized,savings,options};
 }
 export function calculateReport(input:unknown) {
  const workloads=workloadSchema.parse(input);
  const lines=workloads.map(calculateLine);
  const current=lines.reduce((s,l)=>s+l.currentCost,0),optimized=lines.reduce((s,l)=>s+l.optimized,0);
  const savings=Object.fromEntries(leverNames.map(key=>[key,lines.reduce((s,l)=>s+l.savings[key],0)])) as Record<Lever,number>;
- return {lines,current,optimized,monthly:Math.max(0,current-optimized),annual:Math.max(0,current-optimized)*12,committed:optimized*COMMIT_DISCOUNT,savings,pricingDate};
+ return {lines,current,optimized,sameModel:lines.reduce((s,l)=>s+l.sameModel,0),monthly:Math.max(0,current-optimized),annual:Math.max(0,current-optimized)*12,committed:optimized*COMMIT_DISCOUNT,savings,pricingDate};
 }
 export type Report=ReturnType<typeof calculateReport>;
 
